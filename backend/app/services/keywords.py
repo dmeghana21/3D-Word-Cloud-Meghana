@@ -5,7 +5,7 @@ from typing import List, Dict
 
 def extract_keywords(text: str, top_n: int = 30) -> List[Dict[str, float]]:
     """
-    Extract keywords with weights using TF-IDF inspired approach.
+    Extract keywords with weights using term-frequency scoring and stop-word filtering.
     Returns list of dicts with 'word' and 'weight' keys.
     """
     if not text or not text.strip():

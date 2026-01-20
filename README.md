@@ -6,13 +6,13 @@ A full-stack application that visualizes topics from news articles as an interac
 
 Frontend: React + TypeScript + React Three Fiber (Three.js) - An interactive 3D visualization of article keywords with rotation, hover effects, and OrbitControls.
 
-Backend: Python + FastAPI - Fetches articles, extracts text, performs keyword extraction using TF-IDF, and returns structured word cloud data.
+Backend: Python + FastAPI - Fetches articles, extracts text, performs keyword extraction using term frequency & stop-word filtering, and returns structured word cloud data.
 
 ## Features
 
 - URL Input: Enter any article URL for analysis
 - Text Extraction: Automatically crawls and extracts article content
-- Keyword Extraction: Uses TF-IDF + stop word filtering to identify important terms
+- Keyword Extraction: Uses term-frequency weighting with stop-word filtering and normalized scores
 - 3D Visualization: Fibonacci sphere layout with size/color based on keyword weight
 - Interactive: Hover to highlight words, rotate with mouse, zoom with scroll
 - Loading States: Visual feedback for API calls and errors
@@ -28,7 +28,6 @@ Backend: Python + FastAPI - Fetches articles, extracts text, performs keyword ex
 ### Backend
 - FastAPI (Python web framework)
 - BeautifulSoup4 (web scraping)
-- scikit-learn (TF-IDF keyword extraction)
 - Requests (HTTP client)
 
 ## Project Structure
@@ -75,7 +74,8 @@ chmod +x setup.sh
 This will:
 - Create Python virtual environment and install backend dependencies
 - Install frontend dependencies
-- Start both frontend (port 5173) and backend (port 8000) servers
+- Start both frontend (port 5173) and backend (port 8000) servers concurrently using a single command
+
 
 ### 2. Manual Setup
 
@@ -125,12 +125,13 @@ Response:
 
 ## How It Works
 
-1. User Input: Enter an article URL in the frontend
+1. User Input: Input field is pre-populated with example news article links for quick testing
+
 2. Backend Processing:
    - Fetches HTML content from the URL
    - Extracts text using BeautifulSoup4
    - Cleans and tokenizes text
-   - Applies TF-IDF to identify important keywords
+   - Applies term frequency to identify important keywords
    - Returns top 30 keywords with weights
 3. 3D Visualization:
    - Keywords positioned on a Fibonacci sphere
@@ -153,12 +154,11 @@ cd frontend && npm run build
 - uvicorn==0.39.0
 - requests==2.32.5
 - beautifulsoup4==4.14.3
-- scikit-learn==1.3.2
 
 ### Frontend (Node 16+)
 - react@^18.0.0
-- react-three-fiber@^8.13.0
-- react-three/drei@^9.88.0
+- @react-three/fiber@^8.13.0
+- @react-three/drei@^9.88.0
 - three@^0.156.0
 - typescript@^5.0.0
 - vite@^5.0.0
@@ -167,6 +167,6 @@ cd frontend && npm run build
 
 - Text extraction is basic and optimized for typical articles
 - Some websites may block automated crawling
-- Keyword extraction uses frequency-based approach
+- Keyword extraction uses term-frequency–based scoring with stop-word filtering
 - The 3D visualization uses a Fibonacci sphere for even distribution
 - All modern browsers supporting WebGL are supported
